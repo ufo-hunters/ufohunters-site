@@ -3,7 +3,9 @@
 class ArticlesController < ApplicationController
   before_action :check_user, only: %i[edit update create destroy myspace]
   before_action :set_owned_article, only: %i[edit update destroy]
-  after_action :set_public_cache, only: %i[index show uforesearchteam]
+  # uforesearchteam is left out on purpose: it holds the login/sign-up forms
+  # (CSRF token, flash errors), so a cached copy breaks both.
+  after_action :set_public_cache, only: %i[index show]
 
   include ArticlesHelper
 
