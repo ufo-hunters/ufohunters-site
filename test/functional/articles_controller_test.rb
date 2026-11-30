@@ -81,6 +81,18 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  # Regression: the login/sign-up page was sent as "public, max-age=86400", so
+  # browsers reused a stale copy (old CSRF token, no flash errors) instead of
+  # asking the server. It must never be publicly cacheable.
+  test 'uforesearchteam is not publicly cacheable' do
+    get articles_uforesearchteam_path
+
+    cache_control = response.headers['Cache-Control'].to_s
+
+    assert_not_includes cache_control, 'public'
+    assert_no_match(/max-age=[1-9]/, cache_control)
+  end
+
   test 'should redirect myspace without login' do
     get articles_myspace_path
 
