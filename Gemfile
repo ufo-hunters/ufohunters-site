@@ -5,10 +5,10 @@ source 'https://rubygems.org'
 ruby '3.2.8'
 
 gem 'minitest', '~> 5.25'
-gem 'rails', '~> 8.0.2'
+gem 'rails', '~> 8.1.4'
 
 # MongoDB
-gem 'mongoid', '~> 9.0.13'
+gem 'mongoid', '~> 9.1.3'
 # Production runs MongoDB 4.4 (wire version 9). CI tests against the same version, so a
 # driver release that drops 4.4 fails there before it reaches production.
 gem 'mongo', '~> 2.26', '>= 2.26.1'
