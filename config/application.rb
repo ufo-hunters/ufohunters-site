@@ -16,7 +16,7 @@ module Ufo
   MAX_PAGE_ITEMS = 5
 
   class Application < Rails::Application
-    config.load_defaults 8.0
+    config.load_defaults 8.1
 
     config.encoding = 'utf-8'
     config.filter_parameters += [:password]
