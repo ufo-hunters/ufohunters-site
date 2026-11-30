@@ -255,6 +255,13 @@ class SightingsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'a', text: /Plain Dossier/, count: 0
   end
 
+  test 'ufosearchresults answers 400 when coord is not a plain string' do
+    post sightings_ufosearchresults_path,
+         params: { startdate: '2020-01-01', enddate: '2020-12-31', coord: ['40.4', '-3.7'] }
+
+    assert_response :bad_request
+  end
+
   private
 
   def create_home_article(attrs = {})

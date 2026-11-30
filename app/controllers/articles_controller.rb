@@ -49,7 +49,7 @@ class ArticlesController < ApplicationController
   def show
     @menu = 'articles'
     @article = Rails.cache.fetch("articles/#{params[:id]}", expires_in: 1.month) do
-      Article.without(:email).find(params[:id])
+      Article.without(:email).find(params.expect(:id))
     end
     # The article doc above is cached for a month, so re-read the related ids under a short-lived key
     # (set by hand via mongosh) instead of trusting the cached copy.

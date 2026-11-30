@@ -127,9 +127,9 @@ module MongoUpgrade
       spain = Countries.where(cod: 'ESP').first&.geometry
       queries = {
         'nearSphere 100 km' => Report.where(coord: { '$nearSphere' => madrid, '$maxDistance' => 100.fdiv(6371) })
-                               .and(status: 1).desc(:sighted_at).limit(100),
+                                     .and(status: 1).desc(:sighted_at).limit(100),
         'nearSphere + dates' => Report.where(coord: { '$nearSphere' => madrid, '$maxDistance' => 200.fdiv(6371) })
-                                .and(status: 1).and(sighted_at: { '$gte' => '20000101' })
+                                      .and(status: 1).and(sighted_at: { '$gte' => '20000101' })
                                       .and(sighted_at: { '$lte' => '20261231' }).desc(:sighted_at).limit(200),
         'latest published' => Report.where(status: 1, :coord.ne => nil).desc(:sighted_at).limit(20),
         'links regex' => Report.where(status: 1, :links.in => [/.*youtube.com.*/, /.*youtu.be.*/],

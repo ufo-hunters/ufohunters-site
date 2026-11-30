@@ -75,7 +75,7 @@ class SightingsController < ApplicationController
         return
       end
 
-      @coords = params['coord'].split(',').map(&:to_f)
+      @coords = params.expect('coord').split(',').map(&:to_f)
 
       @map_center = []
       @map_center.push(@coords[0])
